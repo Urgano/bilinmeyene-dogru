@@ -1,11 +1,22 @@
 // "Arşivciye sor" için Cloudflare Worker.
-// Kurulum: Cloudflare panelinde yeni bir Worker oluşturun, bu dosyanın tamamını yapıştırın,
-// Settings → Variables and Secrets bölümüne ANTHROPIC_API_KEY adıyla gizli anahtarınızı ekleyin.
+// SÜRÜM: 5 (1 Aralık 2026) · Türkçe + İngilizce · OpenAI uyumlu her sağlayıcıyla çalışır
+// (OpenAI, Google Gemini, OpenRouter, Mistral, Groq, DeepSeek, Mac'teki Ollama vb.)
+//
+// Kurulum: Cloudflare panelinde Worker'ı açın, bu dosyanın tamamını yapıştırın,
+// Settings → Variables and Secrets bölümüne şu üç değeri ekleyin:
+//   AI_API_KEY  (Secret) : sağlayıcının API anahtarı
+//   AI_API_URL  (Text)   : sağlayıcının "chat/completions" adresi, örn.
+//                          OpenAI     → https://api.openai.com/v1/chat/completions
+//                          Gemini     → https://generativelanguage.googleapis.com/v1beta/openai/chat/completions
+//                          OpenRouter → https://openrouter.ai/api/v1/chat/completions
+//                          Mistral    → https://api.mistral.ai/v1/chat/completions
+//                          Groq       → https://api.groq.com/openai/v1/chat/completions
+//                          DeepSeek   → https://api.deepseek.com/chat/completions
+//   AI_MODEL    (Text)   : model adı (sağlayıcının model listesinden)
+// Sağlayıcı değiştirmek için kodu değil, yalnızca bu üç değeri değiştirin.
 // Sonra Worker adresini index.html içindeki ASK_ENDPOINT satırına yazın.
 
 const ALLOWED_ORIGINS = ["https://urgano.github.io"];
-// SÜRÜM: 4 (12 Kasım 2026) · Türkçe + İngilizce
-const MODEL = "claude-haiku-5-5";       // hızlı ve ucuz model
 const MAX_TOKENS = 1500;       // Türkçe çok token harcar; 300 kelime ≈ 1000+ token
 const PER_MINUTE = 6;                    // aynı IP'den dakikada en fazla soru
 
@@ -30,7 +41,7 @@ export default {
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(origin) });
     if (request.method !== "POST") return reply({ error: "Yalnızca POST kabul edilir." }, 405, origin);
     if (!ALLOWED_ORIGINS.includes(origin)) return reply({ error: "Bu adresten soru kabul edilmiyor." }, 403, origin);
-    if (!env.ANTHROPIC_API_KEY) return reply({ error: "Arşivci henüz yapılandırılmadı." }, 500, origin);
+    if (!env.AI_API_KEY || !env.AI_API_URL || !env.AI_MODEL) return reply({ error: "Arşivci henüz yapılandırılmadı." }, 500, origin);
 
     // basit hız sınırı
     const ip = request.headers.get("CF-Connecting-IP") || "anon";
@@ -60,15 +71,28 @@ export default {
       `OKUR SORUSU: ${q}`;
 
     try {
-      const r = await fetch("https://api.anthropic.com/v1/messages", {
+      const call = (limitField) => fetch(env.AI_API_URL, {
         method: "POST",
-        headers: { "x-api-key": env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
-        body: JSON.stringify({ model: MODEL, max_tokens: MAX_TOKENS, system, messages: [{ role: "user", content: user }] }),
+        headers: { "authorization": `Bearer ${env.AI_API_KEY}`, "content-type": "application/json" },
+        body: JSON.stringify({
+          model: env.AI_MODEL, [limitField]: MAX_TOKENS,
+          messages: [{ role: "system", content: system }, { role: "user", content: user }],
+        }),
       });
-      const out = await r.json();
-      if (!r.ok) return reply({ error: "Arşivci şu an yanıt veremiyor. Biraz sonra tekrar dene." }, 502, origin);
-      let text = (out.content || []).filter(b => b.type === "text").map(b => b.text).join("").trim();
-      if (out.stop_reason === "max_tokens") {            // sınıra takıldıysa son tam cümlede bitir
+      let r = await call("max_tokens");
+      let out = await r.json().catch(() => ({}));
+      // bazı yeni modeller max_tokens yerine max_completion_tokens ister
+      if (!r.ok && /max_completion_tokens/.test(JSON.stringify(out))) {
+        r = await call("max_completion_tokens");
+        out = await r.json().catch(() => ({}));
+      }
+      if (!r.ok) {
+        console.log("AI hata", r.status, JSON.stringify(out).slice(0, 500));   // Cloudflare → Logs'ta görünür
+        return reply({ error: "Arşivci şu an yanıt veremiyor. Biraz sonra tekrar dene." }, 502, origin);
+      }
+      const choice = (out.choices || [])[0] || {};
+      let text = String(choice.message?.content ?? "").trim();
+      if (choice.finish_reason === "length") {            // sınıra takıldıysa son tam cümlede bitir
         const cut = Math.max(text.lastIndexOf(". "), text.lastIndexOf(".\n"), text.lastIndexOf("? "), text.lastIndexOf("! "));
         if (cut > text.length * 0.5) text = text.slice(0, cut + 1);
         text += " …";
