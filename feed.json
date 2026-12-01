@@ -1,6 +1,18 @@
 {
-  "lastChecked": "2026-11-11",
+  "lastChecked": "2026-12-01",
   "items": [
+    {
+      "id": "pursue-r08",
+      "kind": "belge",
+      "date": "2026-11-20",
+      "source": "Savaş Bakanlığı · PURSUE",
+      "title": "PURSUE 8. paket: 40 belge ve 3 video",
+      "summary": "Pakette CIA'nın 1952'deki uçan daire raporlarını değerlendiren notu ve Lockheed baş mühendisi Kelly Johnson'ın 1953'te gördüğü koyu, elips biçimli cisme dair kayıt yer alıyor. Ayrıca 2023 tarihli bir radar izi analizi ile CENTCOM'un Orta Doğu'da kaydettiği 2020, 2023 ve 2026 tarihli üç video yayımlandı.",
+      "url": "https://www.war.gov/News/Releases/Release/Article/4655441/department-of-war-publishes-eighth-release-of-unidentified-anomalous-phenomena/",
+      "source_en": "Department of War · PURSUE",
+      "title_en": "PURSUE tranche 8: 40 documents and 3 videos",
+      "summary_en": "The tranche includes a 1952 CIA memo assessing flying saucer reports and a record of the dark, elliptical object Lockheed chief engineer Kelly Johnson saw in 1953. It also contains a 2023 radar track analysis and three CENTCOM videos recorded in the Middle East in 2020, 2023 and 2026."
+    },
     {
       "id": "pursue-r07",
       "kind": "belge",
@@ -84,6 +96,54 @@
       "source_en": "Department of War · PURSUE",
       "title_en": "PURSUE begins: the first 162 files",
       "summary_en": "Documents, photos and videos from FBI, NASA and military records covering 1948–2026."
+    },
+    {
+      "id": "news-house-dia-letters",
+      "kind": "gundem",
+      "date": "2026-11-29",
+      "source": "Liberation Times",
+      "title": "Beş milletvekili DIA'dan eksik altı UFO raporunu istedi",
+      "summary": "Burlison, Luna, Burchett, Crane ve Subramanyam, 20 Kasım tarihli mektuplarla Savunma İstihbarat Ajansı'ndan yayımlanan paketlerde yer almayan altı istihbarat raporuna erişim talep etti. Talepler Colorado'daki iki vakayı ve Moskova kaynaklı dört raporu kapsıyor; yanıt için 4 Aralık süresi verildi.",
+      "url": "https://liberationtimes.com/home/lawmakers-ask-why-six-official-ufo-reports-are-missing-from-pentagon-and-intelligence-community-releases",
+      "source_en": "Liberation Times",
+      "title_en": "Five lawmakers ask DIA for six missing UFO reports",
+      "summary_en": "In letters dated November 20, Representatives Burlison, Luna, Burchett, Crane and Subramanyam asked the Defense Intelligence Agency for access to six intelligence reports left out of the published tranches. The requests cover two Colorado cases and four Moscow-linked reports, with a response deadline of December 4."
+    },
+    {
+      "id": "news-baass-vault",
+      "kind": "gundem",
+      "date": "2026-11-20",
+      "source": "CBS News",
+      "title": "Pentagon yüklenicisinin 'egzotik malzeme' için yeraltı kasası planı",
+      "summary": "8. paketteki 2009 tarihli BAASS raporu, DIA'nın AAWSAP programı kapsamında Kuzey Las Vegas'ta donanım ve biyolojik örnekler için güvenli bir yeraltı kasası önerildiğini gösteriyor. Kasanın inşa edildiğine dair kamuya açık bir kayıt bulunmuyor.",
+      "url": "https://www.cbsnews.com/news/ufo-files-pentagon-contractor/",
+      "source_en": "CBS News",
+      "title_en": "Pentagon contractor planned underground vault for 'exotic material'",
+      "summary_en": "A 2009 BAASS report in tranche 8 shows that a secure underground vault for hardware and biological samples was proposed in North Las Vegas under the DIA's AAWSAP program. There is no public record that the vault was ever built."
+    },
+    {
+      "id": "news-jber-video",
+      "kind": "gundem",
+      "date": "2026-11-14",
+      "source": "Fox News",
+      "title": "Alaska'daki askeri üs yakınında görülen cisim videosu tartışılıyor",
+      "summary": "Elmendorf-Richardson Ortak Üssü yakınında çekilen 'denizanası' görünümlü cisim videosu yayılınca üs, görüntüden haberdar olduğunu ancak ek bilgi vermediğini açıkladı. AARO'nun eski direktörü Sean Kirkpatrick, cismin flamalı bir uçurtma olabileceğini ve tek bir videonun yeterli kanıt sunmadığını söyledi.",
+      "url": "https://www.foxnews.com/us/pentagons-former-ufo-investigator-offers-simple-theory-mysterious-jellyfish-shaped-object-video",
+      "source_en": "Fox News",
+      "title_en": "Video of object near Alaska military base sparks debate",
+      "summary_en": "After a 'jellyfish-like' object filmed near Joint Base Elmendorf-Richardson went viral, the base said it was aware of the footage but had no further information. Former AARO director Sean Kirkpatrick said it may be a kite with streamers and that a single video is not enough evidence."
+    },
+    {
+      "id": "news-trump-60min",
+      "kind": "gundem",
+      "date": "2026-11-08",
+      "source": "CBS 60 Minutes",
+      "title": "Trump: pilotlar F-22'den üç kat hızlı yuvarlak bir cisim anlattı",
+      "summary": "Trump, 60 Minutes röportajında Hava Kuvvetleri pilotlarının kendisine bir F-22'yi çok daha yüksek hızla geçen yuvarlak bir cisimden söz ettiğini aktardı. Kendisini pek inanan biri olarak görmediğini, ancak gizli bir UFO programı iddialarını araştıracağını söyledi.",
+      "url": "https://www.fox5dc.com/news/trump-says-air-force-pilots-described-round-ufo-flying-three-times-faster-than-f-22-fighter-jet",
+      "source_en": "CBS 60 Minutes",
+      "title_en": "Trump: pilots described a round object three times faster than an F-22",
+      "summary_en": "In a 60 Minutes interview, Trump said Air Force pilots told him about a round object that overtook an F-22 at far greater speed. He described himself as not much of a believer but said he would look into claims of a secret UFO program."
     },
     {
       "id": "news-trump-oct15",
